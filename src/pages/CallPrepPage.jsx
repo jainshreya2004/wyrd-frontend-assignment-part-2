@@ -176,7 +176,7 @@ export default function CallPrepPage({
           <div className="row-between" style={{ marginBottom: 10 }}>
             <div className="row-inline">
               <MessageSquareQuote size={18} style={{ color: "var(--client-dot)" }} />
-              <h3>Last thing the client said</h3>
+              <h2 style={{ fontSize: "var(--text-h3)" }}>Last thing the client said</h2>
             </div>
             <StatusTag tone="client">{client.lastMessage.channel}</StatusTag>
           </div>

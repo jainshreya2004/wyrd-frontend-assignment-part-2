@@ -59,14 +59,14 @@ export default function App() {
   function handleNavigate(page) {
     setActivePage(page);
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }
 
   function handleOpenCall(clientId) {
     setCallClientId(clientId);
     setActivePage("call-prep");
     setMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo(0, 0);
   }
 
   function handleChangeRole(nextRoleId) {
@@ -114,6 +114,7 @@ export default function App() {
           onToggleTheme={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
         />
 
+        <main>
         {activePage === "home" && (
           <HomePage
             activeRole={activeRole}
@@ -139,6 +140,7 @@ export default function App() {
         {activePage === "finance" && <FinancePage onOpenCall={handleOpenCall} />}
         {activePage === "hiring" && <HiringPage onOpenCall={handleOpenCall} />}
         {activePage === "sales" && <SalesPage onOpenCall={handleOpenCall} />}
+        </main>
       </div>
 
       {toast && (

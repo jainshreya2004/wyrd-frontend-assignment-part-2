@@ -504,6 +504,8 @@ export function buildAttentionQueue() {
   return items.sort((a, b) => rank(a) - rank(b));
 }
 
+export const ATTENTION_QUEUE = buildAttentionQueue();
+
 export function formatMoney(amount) {
   return `$${amount.toLocaleString("en-US")}`;
 }

@@ -7,7 +7,7 @@ export function CardHeader({ title, subtitle, action }) {
   return (
     <div className="ui-card-head">
       <div>
-        <h3>{title}</h3>
+        <h2>{title}</h2>
         {subtitle && <p className="row-sub">{subtitle}</p>}
       </div>
       {action}

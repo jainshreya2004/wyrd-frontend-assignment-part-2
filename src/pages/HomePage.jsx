@@ -11,9 +11,9 @@ import {
 } from "lucide-react";
 import {
   APP_INFO,
+  ATTENTION_QUEUE,
   CLIENTS,
   TODAY_LABEL,
-  buildAttentionQueue,
 } from "../data/studioData.js";
 import {
   Alert,
@@ -42,7 +42,7 @@ export default function HomePage({ activeRole, onNavigate, onOpenCall }) {
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [query, setQuery] = useState("");
 
-  const allQueue = buildAttentionQueue();
+  const allQueue = ATTENTION_QUEUE;
   const visibleQueue = allQueue.filter((item) => activeRole.apps.includes(item.app));
   const waitingOnUs = visibleQueue.filter((i) => i.waitingOn === "us");
   const waitingOnClient = visibleQueue.filter((i) => i.waitingOn === "client");
@@ -96,7 +96,7 @@ export default function HomePage({ activeRole, onNavigate, onOpenCall }) {
                   {nextCallClient.name} · {nextCallClient.nextCall}
                 </span>
               </div>
-              <h3>{nextCallClient.nextCallTitle}</h3>
+              <h2 style={{ fontSize: "var(--text-h3)" }}>{nextCallClient.nextCallTitle}</h2>
               <p className="row-sub" style={{ marginTop: 8, fontSize: 14.5, color: "var(--text-soft)" }}>
                 Last from {nextCallClient.lastMessage.sender}: "{nextCallClient.lastMessage.text}"
               </p>

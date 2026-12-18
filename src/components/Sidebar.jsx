@@ -10,7 +10,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { ROLES, buildAttentionQueue } from "../data/studioData.js";
+import { ATTENTION_QUEUE, ROLES } from "../data/studioData.js";
 
 const APP_LINKS = [
   { key: "projects", label: "Projects", icon: FolderKanban },
@@ -28,7 +28,7 @@ export default function Sidebar({
   onChangeRole,
   onClose,
 }) {
-  const queue = buildAttentionQueue();
+  const queue = ATTENTION_QUEUE;
   const visibleApps = APP_LINKS.filter((app) => activeRole.apps.includes(app.key));
 
   const getCount = (key) => {

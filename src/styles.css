@@ -9,14 +9,14 @@
   --surface-subtle: #f1f4f8;
   --surface-hover: #eaeff5;
   --sidebar-bg: #ffffff;
-  --topbar-bg: rgba(255, 255, 255, 0.88);
+  --topbar-bg: #ffffff;
   --border: #e2e8f0;
   --border-strong: #cbd5e1;
 
   /* Text */
   --text: #0f172a;
   --text-soft: #475569;
-  --text-muted: #64748b;
+  --text-muted: #526277;
 
   /* Brand */
   --brand: #0f766e;
@@ -93,7 +93,7 @@
   --surface-subtle: #18202c;
   --surface-hover: #1f2a3a;
   --sidebar-bg: #0d1219;
-  --topbar-bg: rgba(13, 18, 25, 0.86);
+  --topbar-bg: #0d1219;
   --border: #1f2a38;
   --border-strong: #324155;
 
@@ -149,9 +149,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
   background-image: radial-gradient(ellipse 900px 420px at 58% -90px, var(--bg-glow), transparent 70%);
-  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: 100% 420px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-body);
@@ -354,6 +355,7 @@ h3 {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  contain: layout style;
 }
 
 .ui-card-us {
@@ -383,6 +385,13 @@ h3 {
   gap: var(--space-4);
   padding: 18px var(--space-6);
   border-bottom: 1px solid var(--border);
+}
+
+.ui-card-head h2 {
+  font-size: var(--text-h3);
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .ui-card-body {
@@ -905,8 +914,6 @@ h3 {
   gap: var(--space-3);
   padding: 12px var(--space-8);
   background: var(--topbar-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
